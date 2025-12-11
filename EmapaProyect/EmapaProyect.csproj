@@ -72,6 +72,9 @@
     <Compile Include="SIGNUP.xaml.cs">
       <DependentUpon>SIGNUP.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Soporte.xaml.cs">
+      <DependentUpon>Soporte.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Sucursales.xaml.cs">
       <DependentUpon>Sucursales.xaml</DependentUpon>
     </Compile>
@@ -119,6 +122,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="SIGNUP.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Soporte.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

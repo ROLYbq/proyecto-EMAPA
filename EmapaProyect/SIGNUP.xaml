@@ -18,80 +18,81 @@
             <RowDefinition Height="25"/>
             <RowDefinition Height="70"/>
         </Grid.RowDefinitions>
-        
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Label Content="Nombre:"
-               Grid.Row="1" 
-               Foreground="GreenYellow"/>
-        <TextBox x:Name="txtNombre" 
-                 Grid.Row="1" 
-                 Grid.Column="1" 
-                 MaxLength="20" 
-                 Margin="5"/>
+        <!-- NOMBRE -->
+        <Label Content="Nombre:" Grid.Row="1" Foreground="GreenYellow"/>
+        <TextBox x:Name="txtNombre"
+                 Grid.Row="1"
+                 Grid.Column="1"
+                 Margin="5"
+                 MaxLength="15"
+                 PreviewTextInput="txtSoloLetras_PreviewTextInput"/>
 
-        <Label Content="Ap.Paterno:" 
-               Grid.Row="2"
-               Foreground="GreenYellow"/>
-        <TextBox x:Name="txtPaterno" 
+        <!-- AP PATERNO -->
+        <Label Content="Ap.Paterno:" Grid.Row="2" Foreground="GreenYellow"/>
+        <TextBox x:Name="txtPaterno"
                  Grid.Row="2"
                  Grid.Column="1"
-                 MaxLength="20"
-                 Margin="5"/>
+                 Margin="5"
+                 MaxLength="15"
+                 PreviewTextInput="txtSoloLetras_PreviewTextInput"/>
 
-        <Label Content="Ap.Materno:"
-               Grid.Row="3"
-               Foreground="GreenYellow"/>
-        <TextBox x:Name="txtMaterno" 
-                 Grid.Row="3" Grid.Column="1"
-                 MaxLength="20"
-                 Margin="5"/>
+        <!-- AP MATERNO -->
+        <Label Content="Ap.Materno:" Grid.Row="3" Foreground="GreenYellow"/>
+        <TextBox x:Name="txtMaterno"
+                 Grid.Row="3"
+                 Grid.Column="1"
+                 Margin="5"
+                 MaxLength="15"
+                 PreviewTextInput="txtSoloLetras_PreviewTextInput"/>
 
-        <Label Content="E-mail:" 
-               Grid.Row="4"
-               Foreground="GreenYellow"/>
-        <TextBox x:Name="txtEmail" 
+        <!-- EMAIL -->
+        <Label Content="E-mail:" Grid.Row="4" Foreground="GreenYellow"/>
+        <TextBox x:Name="txtEmail"
                  Grid.Row="4"
-                 Grid.Column="1" 
-                 Margin="5"/>
+                 Grid.Column="1"
+                 Margin="5"
+                 TextChanged="txtEmail_TextChanged"/>
 
-        <Label Content="Celular:" 
-               Grid.Row="5" 
-               Foreground="GreenYellow"/>
+        <!-- CELULAR -->
+        <Label Content="Celular:" Grid.Row="5" Foreground="GreenYellow"/>
         <TextBox x:Name="txtCelular"
                  Grid.Row="5"
                  Grid.Column="1"
+                 Margin="5"
                  MaxLength="10"
-                 Margin="5"/>
+                 PreviewTextInput="txtCelular_PreviewTextInput"/>
 
-        <Label Content="Contraseña:" 
-               Grid.Row="6" 
-               Foreground="GreenYellow"/>
+        <!-- CONTRASEÑA -->
+        <Label Content="Contraseña:" Grid.Row="6" Foreground="GreenYellow"/>
         <PasswordBox x:Name="pwdContra"
-                     Grid.Row="6" 
-                     Grid.Column="1" 
-                     FontSize="20" 
+                     Grid.Row="6"
+                     Grid.Column="1"
+                     FontSize="20"
                      Margin="5"/>
 
-
-
-
+        <!-- BOTONES -->
         <Button Content="Volver"
-                    Width="150"
-                    Margin="37,10,24,10"
-                    Click="btnVolver_Click" Grid.Row="8"/>
-        <Button Content="Aceptar" 
-                    Width="150" 
-                    Margin="29,10,32,10" 
-                    Click="btnAceptar_Click" Grid.Column="1" Grid.Row="8"/>
+                Width="150"
+                Margin="37,10,24,10"
+                Click="btnVolver_Click"
+                Grid.Row="8"/>
 
+        <Button Content="Aceptar"
+                Width="150"
+                Margin="29,10,32,10"
+                Click="btnAceptar_Click"
+                Grid.Column="1"
+                Grid.Row="8"/>
 
+        <!-- MENSAJES -->
         <Label x:Name="lblMensajes"
-               Grid.Row="7" 
+               Grid.Row="7"
                Grid.ColumnSpan="2"
                Foreground="Red"/>
     </Grid>

@@ -22,11 +22,10 @@ namespace EmapaProyect
     public partial class SIGNUP : Window
     {
         private readonly string rutaYnombreArch = "c:\\EMAPAUS\\registroUs.txt";
+
         public SIGNUP()
         {
             InitializeComponent();
-           
-
         }
 
         private void btnVolver_Click(object sender, RoutedEventArgs e)
@@ -62,6 +61,44 @@ namespace EmapaProyect
             Bienvenida win = new Bienvenida();
             win.Show();
             this.Close();
+        }
+
+        // ==========================
+        //  VALIDAR EMAIL (si quieres)
+        // ==========================
+        private void txtEmail_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        // ======================================
+        //   VALIDAR SOLO NÚMEROS (CELULAR)
+        // ======================================
+        private void txtCelular_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            // Solo números
+            e.Handled = !Regex.IsMatch(e.Text, "^[0-9]+$");
+        }
+
+        // ======================================
+        //   VALIDAR SOLO LETRAS + MÁX 15 CARACT
+        // ======================================
+        private void txtSoloLetras_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            TextBox txt = sender as TextBox;
+
+            // Solo letras
+            if (!Regex.IsMatch(e.Text, "^[a-zA-Z]+$"))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            // Máximo 15 caracteres
+            if (txt.Text.Length >= 15)
+            {
+                e.Handled = true;
+            }
         }
     }
 }

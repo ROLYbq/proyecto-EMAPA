@@ -5,7 +5,6 @@
 
     <Window.Resources>
 
-        <!-- ESTILO DE BOTONES -->
         <Style x:Key="menuButton" TargetType="Button">
             <Setter Property="Height" Value="40"/>
             <Setter Property="Width" Value="140"/>
@@ -47,7 +46,6 @@
 
     <Grid>
 
-        <!-- Fondo -->
         <Grid.Background>
             <ImageBrush ImageSource="/img/celeste.jpg"/>
         </Grid.Background>
@@ -61,28 +59,24 @@
             <RowDefinition Height="80"/>
         </Grid.RowDefinitions>
 
-        <!-- LOGO -->
         <Rectangle Height="80" Margin="10" Grid.Row="0">
             <Rectangle.Fill>
                 <ImageBrush ImageSource="/img/Gemini_Generated_Image_vic95svic95svic9-removebg-preview.png"/>
             </Rectangle.Fill>
         </Rectangle>
 
-        <!-- FILA 1 -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
             <Button x:Name="btnProductos" Style="{StaticResource menuButton}" Content="Productos" Margin="10"/>
             <Button x:Name="btnNormativas" Style="{StaticResource menuButton}" Content="Normativas" Margin="10"/>
             <Button x:Name="btnSucursales" Style="{StaticResource menuButton}" Content="Sucursales" Margin="10"/>
         </StackPanel>
 
-        <!-- FILA 2 -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
             <Button x:Name="btnVendedor" Style="{StaticResource menuButton}" Content="Vendedor" Margin="10"/>
             <Button x:Name="btnAdministrador" Style="{StaticResource menuButton}" Content="Administrador" Margin="10"/>
             <Button x:Name="btnProveedor" Style="{StaticResource menuButton}" Content="Proveedor" Margin="10"/>
         </StackPanel>
 
-        <!-- FILA 3 (BOTONES GRANDES) -->
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
 
             <Button x:Name="btnGestionProductos" Style="{StaticResource menuButton}"
@@ -103,7 +97,6 @@
 
         </StackPanel>
 
-        <!-- ATRÁS -->
         <Button x:Name="atrasP" Style="{StaticResource menuButton}"
                 Content="Atrás"
                 Width="160" Height="45"

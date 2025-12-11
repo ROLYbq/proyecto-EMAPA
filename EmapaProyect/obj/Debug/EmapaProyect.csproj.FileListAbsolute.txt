@@ -32,3 +32,5 @@ C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Proveedor.baml
 C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Proveedor.g.cs
 C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Administrador.baml
 C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Administrador.g.cs
+C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Soporte.baml
+C:\Users\Alumno\source\repos\EmapaProyect\EmapaProyect\obj\Debug\Soporte.g.cs
