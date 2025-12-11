@@ -1,0 +1,115 @@
+﻿<Window x:Class="EmapaProyect.Productos"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EmapaProyect"
+        mc:Ignorable="d"
+        Title="Productos" Height="450" Width="800">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/img/Gemini_Generated_Image_1os2q1os2q1os2q1.png"
+                        Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Selecciona los productos"
+               Grid.ColumnSpan="2"
+               FontSize="30"
+               FontWeight="Bold"
+               Foreground="White"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,141" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Lista de productos -->
+            <ListView x:Name="lvProductos"
+                      Margin="0,10,36,0"
+                      Background="Wheat"
+                      Opacity="0.85" 
+                      Height="189" 
+                      VerticalAlignment="Top" 
+                      SelectionChanged="lvProductos_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Producto"
+                                        Width="140"
+                                        DisplayMemberBinding="{Binding Nombre}"/>
+                        <GridViewColumn Header="Precio"
+                                        Width="90"
+                                        DisplayMemberBinding="{Binding Precio}"/>
+                        <GridViewColumn Header="Cantidad"
+                                        Width="90">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding CantidadSeleccionada, UpdateSourceTrigger=PropertyChanged}"
+                                             Width="60"
+                                             TextChanged="Cantidad_TextChanged"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!-- Carrito que muestra cantidad y precio total -->
+            <ListView x:Name="lvCarrito"
+                      Margin="422,10,0,19"
+                      Background="LightBlue"
+                      Opacity="0.85"
+                      Grid.ColumnSpan="2">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Producto"
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding Nombre}"/>
+                        <GridViewColumn Header="Cantidad"
+                                        Width="80"
+                                        DisplayMemberBinding="{Binding CantidadSeleccionada}"/>
+                        <GridViewColumn Header="Precio Total"
+                                        Width="80"
+                                        DisplayMemberBinding="{Binding PrecioTotal}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+        </Grid>
+
+        <Button x:Name="btnAtras"
+                Content="Volver Atrás"
+                Height="45"
+                Width="160"
+                Margin="123,271,170,43"
+                Background="#0066CC"
+                Foreground="White"
+                FontWeight="Bold"
+                Grid.Row="1"
+                Click="btnAtras_Click"/>
+        <Button x:Name="btnFacturar"
+                Content="Facturar"
+                Height="59"
+                Width="160"
+                Margin="97,271,82,29"
+                Background="#0078D7"
+                Foreground="White"
+                FontWeight="Bold"
+                RenderTransformOrigin="0.5,0.867" 
+                Grid.Column="1" 
+                Grid.Row="1" 
+                Click="btnFacturar_Click"/>
+    </Grid>
+</Window>

@@ -1,0 +1,114 @@
+﻿<Window x:Class="EmapaProyect.Principal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Principal" Height="500" Width="650">
+
+    <Window.Resources>
+
+        <!-- ESTILO DE BOTONES -->
+        <Style x:Key="menuButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="140"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#AAFFFFFF"/>
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFFFFFFF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="Black"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFE5E5E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <!-- Fondo -->
+        <Grid.Background>
+            <ImageBrush ImageSource="/img/celeste.jpg"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <!-- LOGO -->
+        <Rectangle Height="80" Margin="10" Grid.Row="0">
+            <Rectangle.Fill>
+                <ImageBrush ImageSource="/img/Gemini_Generated_Image_vic95svic95svic9-removebg-preview.png"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- FILA 1 -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button x:Name="btnProductos" Style="{StaticResource menuButton}" Content="Productos" Margin="10"/>
+            <Button x:Name="btnNormativas" Style="{StaticResource menuButton}" Content="Normativas" Margin="10"/>
+            <Button x:Name="btnSucursales" Style="{StaticResource menuButton}" Content="Sucursales" Margin="10"/>
+        </StackPanel>
+
+        <!-- FILA 2 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button x:Name="btnVendedor" Style="{StaticResource menuButton}" Content="Vendedor" Margin="10"/>
+            <Button x:Name="btnAdministrador" Style="{StaticResource menuButton}" Content="Administrador" Margin="10"/>
+            <Button x:Name="btnProveedor" Style="{StaticResource menuButton}" Content="Proveedor" Margin="10"/>
+        </StackPanel>
+
+        <!-- FILA 3 (BOTONES GRANDES) -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+
+            <Button x:Name="btnGestionProductos" Style="{StaticResource menuButton}"
+                    Content="Gestión Productos"
+                    Width="162" Height="50" Margin="10,12,10,13"/>
+
+            <Button x:Name="btnGestionClientes" Style="{StaticResource menuButton}"
+                    Content="Gestión Clientes"
+                    Width="135" Height="50" Margin="10,12"/>
+
+            <Button x:Name="btnVentas" Style="{StaticResource menuButton}"
+                    Content="Ventas"
+                    Width="130" Height="50" Margin="10,12,10,13"/>
+
+            <Button x:Name="btnSoporte" Style="{StaticResource menuButton}"
+                    Content="Soporte"
+                    Width="134" Height="50" Margin="10,12,10,11"/>
+
+        </StackPanel>
+
+        <!-- ATRÁS -->
+        <Button x:Name="atrasP" Style="{StaticResource menuButton}"
+                Content="Atrás"
+                Width="160" Height="45"
+                Grid.Row="5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+    </Grid>
+</Window>

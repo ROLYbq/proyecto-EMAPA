@@ -1,0 +1,40 @@
+﻿<Window x:Class="EmapaProyect.Bienvenida"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EmapaProyect"
+        mc:Ignorable="d"
+        Title="Bienvenida" Height="450" Width="800">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/img/Gemini_Generated_Image_1os2q1os2q1os2q1.png"/>
+        </Grid.Background>
+
+        <Label Content="¡Te damos la bienvenida!" 
+               Foreground="White"
+               FontSize="30" 
+               FontWeight="Bold"
+               HorizontalAlignment="Center" 
+               VerticalAlignment="Top" 
+               Margin="255,128,178,0"/>
+
+        <TextBlock Text="estas en "
+                   Foreground="White" 
+                   FontSize="24"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center" Margin="221,178,141,209" Width="430"/>
+        <Button Content="Atrás" 
+                    Width="150" 
+                    Height="40"
+                    Margin="144,321,498,58" 
+                    Click="btnAtras_Click"/>
+        <Button Content="Siguiente" 
+                    Width="150"
+                    Height="40" 
+                    Margin="492,321,150,58" 
+                    Click="btnSiguiente_Click"/>
+    </Grid>
+</Window>
